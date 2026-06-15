@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Bakers | Freshly Baked Happiness Every Day</title>
+  <meta name="description" content="Discover handcrafted cakes, pastries, cookies, fresh breads, and desserts made fresh every day at Premium Bakers. Order online for quick delivery.">
+  <meta name="keywords" content="bakery, cakes, pastries, bread, dessert, online order, red velvet, chocolate cake, Premium Bakers">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+
+  <!-- Custom Interactive Cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-dot" id="customCursorDot"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader-container">
+      <div class="cake-loader">
+        <svg viewBox="0 0 100 100" width="120" height="120">
+          <!-- Stand -->
+          <path d="M 25 80 L 75 80 L 70 85 L 30 85 Z" fill="#4A2C2A" />
+          <rect x="47" y="80" width="6" height="10" fill="#4A2C2A" />
+          <ellipse cx="50" cy="90" rx="15" ry="4" fill="#4A2C2A" />
+          
+          <!-- Cake Base Layer -->
+          <path class="cake-layer-3" d="M 30 65 Q 50 68 70 65 L 70 80 Q 50 83 30 80 Z" fill="#C83E58" opacity="0" />
+          
+          <!-- Cake Middle Layer -->
+          <path class="cake-layer-2" d="M 33 50 Q 50 53 67 50 L 67 65 Q 50 68 33 65 Z" fill="#FAF5F0" stroke="#C83E58" stroke-width="1.5" opacity="0" />
+          
+          <!-- Cake Top Layer -->
+          <path class="cake-layer-1" d="M 36 35 Q 50 38 64 35 L 64 50 Q 50 53 36 50 Z" fill="#4A2C2A" opacity="0" />
+          
+          <!-- Frosting Decoration (Piping) -->
+          <path class="piping-bag" d="M 85 15 L 75 30 L 70 25 Z" fill="#C83E58" opacity="0" />
+          <path class="frosting-drip" d="M 50 35 Q 53 40 50 45 Q 47 40 50 35" fill="#C83E58" opacity="0" />
+          
+          <!-- Candle -->
+          <rect class="candle" x="48" y="23" width="4" height="12" fill="#E05C72" opacity="0" />
+          <path class="flame" d="M 50 13 Q 53 18 50 21 Q 47 18 50 13 Z" fill="#FFA726" opacity="0" />
+        </svg>
+      </div>
+      <h2>Premium Bakers</h2>
+      <p>Baking love into every batch...</p>
+      <div class="loader-progress-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="main-header glass" id="mainHeader">
+    <div class="header-container">
+      <a href="#" class="logo-area">
+        <span class="baker-logo">🧁</span>
+        <span class="logo-text">Premium Bakers <span class="highlight">Bakery</span></span>
+      </a>
+      
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#" class="active">Home</a>
+        <a href="#best-sellers">Best Sellers</a>
+        <a href="#menu-section">Menu</a>
+        <a href="#custom-cake">Custom Cake</a>
+        <a href="#about-section">Our Story</a>
+        <a href="#gallery-section">Gallery</a>
+        <a href="#offers-section">Offers</a>
+        <a href="#contact-section">Contact</a>
+      </nav>
+
+      <!-- Action Utilities -->
+      <div class="header-utilities">
+        <!-- Theme Switcher -->
+        <button class="utility-btn" id="themeToggle" aria-label="Toggle dark mode" title="Switch Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Custom Cursor Toggle -->
+        <button class="utility-btn cursor-toggle-btn" id="cursorToggle" aria-label="Toggle custom cursor" title="Custom Cursor">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path>
+            <path d="M13 13l6 6"></path>
+          </svg>
+        </button>
+
+        <!-- Admin Portal Trigger -->
+        <button class="utility-btn admin-portal-btn" id="adminPortalBtn" aria-label="Admin Portal" title="Admin Portal">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+
+        <!-- Search Icon (Expands menu search) -->
+        <div class="search-wrapper">
+          <button class="utility-btn" id="headerSearchBtn" aria-label="Search items">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <div class="header-search-dropdown glass hidden" id="headerSearchDropdown">
+            <input type="text" placeholder="Search bakery goods..." id="headerSearchInput">
+          </div>
+        </div>
+
+        <!-- Cart Trigger Button -->
+        <button class="cart-trigger glass" id="cartTrigger" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" id="cartCountBadge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="hamburger-menu" id="menuToggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-parallax-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    
+    <!-- Canvas for Floating Gold Sparkles & Bread Steam Animation -->
+    <canvas id="heroAnimationCanvas" class="hero-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="tag-badge">✨ Crafted Fresh Everyday</div>
+      <h1 class="hero-title animate-text">Freshly Baked with Love,<br>Delivered to Your Doorstep</h1>
+      <p class="hero-subtitle animate-text">Discover handcrafted cakes, pastries, cookies, breads, and desserts made fresh every day with premium natural ingredients.</p>
+      <div class="hero-cta animate-text">
+        <a href="#menu-section" class="btn btn-primary" id="heroOrderBtn">Order Online Now</a>
+        <a href="#best-sellers" class="btn btn-secondary">Explore Best Sellers</a>
+      </div>
+    </div>
+    
+    <div class="scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="mouse-icon"><div class="wheel"></div></div>
+    </div>
+  </section>
+
+  <!-- Best Sellers Carousel / Grid -->
+  <section class="best-sellers-section" id="best-sellers">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="sub-title">Top Rated Delights</span>
+        <h2 class="section-title">Our Best Sellers</h2>
+        <div class="divider">🧁</div>
+      </div>
+
+      <!-- Horizontal scrolling showcase of top items -->
+      <div class="best-sellers-showcase" id="bestSellersContainer">
+        <!-- Will be dynamically generated in app.js with floating animations -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Flagship Product Carousel -->
+  <section class="featured-carousel-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="sub-title">Signature Creations</span>
+        <h2 class="section-title">Chef's Special Showcase</h2>
+        <div class="divider">🧁</div>
+      </div>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-control prev" id="featuredPrevBtn" aria-label="Previous signature item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        
+        <div class="featured-carousel" id="featuredCarousel">
+          <!-- Dynamically filled with flagship infinite cards -->
+        </div>
+
+        <button class="carousel-control next" id="featuredNextBtn" aria-label="Next signature item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="carousel-indicators" id="carouselIndicators"></div>
+    </div>
+  </section>
+
+  <!-- Product Showcase / Interactive E-commerce Menu -->
+  <section class="menu-section" id="menu-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="sub-title">Indulge in Flavor</span>
+        <h2 class="section-title">Explore Our Bakery Menu</h2>
+        <p class="section-desc">Search, filter, and order your favorite treats directly to your home. Freshly baked and packed with care.</p>
+        <div class="divider">🧁</div>
+      </div>
+
+      <!-- Search and Filters Panel -->
+      <div class="menu-controls-panel glass">
+        <div class="search-filter-box">
+          <svg class="search-box-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="menuSearchInput" placeholder="Looking for chocolate, cookies, whole wheat...?">
+        </div>
+
+        <div class="price-sort-box">
+          <label for="priceSortSelect">Sort By:</label>
+          <select id="priceSortSelect" class="glass-select">
+            <option value="default">Relevance</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Navigation tabs -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="category-tab active" data-category="all">All Items</button>
+        <button class="category-tab" data-category="birthday-cakes">🎂 Birthday Cakes</button>
+        <button class="category-tab" data-category="wedding-cakes">👰 Wedding Cakes</button>
+        <button class="category-tab" data-category="anniversary-cakes">💑 Anniversary Cakes</button>
+        <button class="category-tab" data-category="customized-cakes">🎨 Customized Cakes</button>
+        <button class="category-tab" data-category="cupcakes">🧁 Cupcakes</button>
+        <button class="category-tab" data-category="pastries">🥐 Pastries</button>
+        <button class="category-tab" data-category="desserts">🍨 Desserts</button>
+      </div>
+      <!-- Menu Grid Items -->
+      <div class="menu-grid" id="menuGrid">
+        <!-- Filled programmatically in app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Cake Builder Form -->
+  <section class="custom-cake-section" id="custom-cake">
+    <div class="section-container">
+      <div class="section-header text-center">
+        <span class="sub-title">Dream Cakes Crafted</span>
+        <h2 class="section-title">Interactive Custom Cake Designer</h2>
+        <p class="section-desc">Design your celebration masterpiece in real time. Select your options below, watch your cake come to life in the live preview, and submit your request for a chef quotation.</p>
+        <div class="divider">🧁</div>
+      </div>
+
+      <div class="custom-cake-grid">
+        <!-- Left Column: Live Visual Preview & Pricing -->
+        <div class="custom-cake-preview-container glass animate-on-scroll">
+          <div class="preview-sticky-box">
+            <h3 class="preview-title">Live Design Preview</h3>
+            
+            <div class="cake-live-visual" id="cakeLiveVisual">
+              <!-- Inline SVG for the Cake Builder Preview -->
+              <svg viewBox="0 0 400 400" id="cakePreviewSVG" width="100%" height="100%">
+                <defs>
+                  <!-- Gradients for realistic 3D cylinder shading -->
+                  <linearGradient id="cakeSideGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="rgba(0,0,0,0.25)" />
+                    <stop offset="50%" stop-color="rgba(255,255,255,0.05)" />
+                    <stop offset="100%" stop-color="rgba(0,0,0,0.45)" />
+                  </linearGradient>
+                </defs>
+                
+                <!-- Shadows -->
+                <ellipse cx="200" cy="345" rx="140" ry="20" fill="rgba(0,0,0,0.2)" />
+                
+                <!-- Cake Stand -->
+                <ellipse cx="200" cy="330" rx="110" ry="12" fill="#d7ccc8" stroke="#bcaaa4" stroke-width="2" />
+                <path d="M 180 330 L 160 380 L 240 380 L 220 330 Z" fill="#bcaaa4" />
+                <ellipse cx="200" cy="380" rx="45" ry="8" fill="#8d6e63" />
+                
+                <!-- Tier 3 (Bottom Tier - 3-Tier Mode Only) -->
+                <g id="previewTier3" class="preview-tier" style="display: none;">
+                  <!-- Base Cylinder -->
+                  <path d="M 90 240 L 90 310 Q 200 335 310 310 L 310 240 Q 200 265 90 240 Z" fill="#8d6e63" class="cake-side-color" />
+                  <path d="M 90 240 L 90 310 Q 200 335 310 310 L 310 240 Q 200 265 90 240 Z" fill="url(#cakeSideGrad)" />
+                  <ellipse cx="200" cy="240" rx="110" ry="22" fill="#a1887f" class="cake-top-color" />
+                  <!-- Bottom piping -->
+                  <path d="M 90 310 Q 120 322 150 312 Q 180 322 210 312 Q 240 322 270 312 Q 300 322 310 310" fill="none" stroke="#fff" stroke-width="7" class="piping-color" />
+                </g>
+                
+                <!-- Tier 2 (Middle Tier - 2 & 3-Tier Mode) -->
+                <g id="previewTier2" class="preview-tier" style="display: none;">
+                  <!-- Base Cylinder -->
+                  <path d="M 115 170 L 115 235 Q 200 255 285 235 L 285 170 Q 200 190 115 170 Z" fill="#8d6e63" class="cake-side-color" />
+                  <path d="M 115 170 L 115 235 Q 200 255 285 235 L 285 170 Q 200 190 115 170 Z" fill="url(#cakeSideGrad)" />
+                  <ellipse cx="200" cy="170" rx="85" ry="18" fill="#a1887f" class="cake-top-color" />
+                  <!-- Bottom piping -->
+                  <path d="M 115 235 Q 143 245 171 237 Q 200 245 228 237 Q 256 245 285 235" fill="none" stroke="#fff" stroke-width="6" class="piping-color" />
+                </g>
+                
+                <!-- Tier 1 (Top Tier - Always Visible) -->
+                <g id="previewTier1" class="preview-tier">
+                  <!-- Base Cylinder -->
+                  <path d="M 140 100 L 140 160 Q 200 178 260 160 L 260 100 Q 200 115 140 100 Z" fill="#8d6e63" class="cake-side-color" />
+                  <path d="M 140 100 L 140 160 Q 200 178 260 160 L 260 100 Q 200 115 140 100 Z" fill="url(#cakeSideGrad)" />
+                  <ellipse cx="200" cy="100" rx="60" ry="14" fill="#a1887f" class="cake-top-color" />
+                  <!-- Bottom piping -->
+                  <path d="M 140 160 Q 170 168 200 161 Q 230 168 260 160" fill="none" stroke="#fff" stroke-width="5" class="piping-color" />
+                  
+                  <!-- Theme Decorations: Flowers / Stars / Gold Flakes (Drawn by JS) -->
+                  <g id="previewDecorations"></g>
+                  
+                  <!-- Custom message written on the top surface -->
+                  <text x="200" y="103" id="previewMessageText" text-anchor="middle" font-family="'Cinzel', serif" font-weight="bold" font-size="7.5" fill="#fff" transform="rotate(-3, 200, 103)">₹0</text>
+                </g>
+                
+                <!-- Candle (Default hidden, shown on birthday theme/request) -->
+                <g id="previewCandle" style="display: none;">
+                  <rect x="198" y="45" width="4" height="25" fill="#ff7043" />
+                  <path d="M 200 32 Q 203 38 200 43 Q 197 38 200 32" fill="#ffa726" class="flame-flicker" />
+                </g>
+              </svg>
+            </div>
+            
+            <div class="preview-price-card glass">
+              <div class="price-line">
+                <span>Base Cake (Size & Tiers)</span>
+                <span id="cakeBasePrice">₹2400.00</span>
+              </div>
+              <div class="price-line">
+                <span>Premium Flavor & Frosting</span>
+                <span id="cakeFlavorPrice">₹0.00</span>
+              </div>
+              <div class="price-line">
+                <span>Special Theme Details</span>
+                <span id="cakeThemePrice">₹0.00</span>
+              </div>
+              <div class="price-line total">
+                <span>Estimated Price:</span>
+                <span id="cakeTotalPrice">₹2400.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Glassmorphism Custom Cake Form -->
+        <div class="custom-cake-form-container glass animate-on-scroll">
+          <h3 class="form-title">Design Your Masterpiece</h3>
+          <form id="customCakeForm" class="custom-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cakeFlavor">Select Flavor *</label>
+                <select id="cakeFlavor" required class="glass-input">
+                  <option value="vanilla-strawberry" selected>Vanilla Strawberry Cream</option>
+                  <option value="red-velvet">Red Velvet Dream (+₹400.00)</option>
+                  <option value="chocolate-fudge">Belgian Chocolate Fudge (+₹400.00)</option>
+                  <option value="black-forest">Classic Black Forest (+₹240.00)</option>
+                  <option value="lemon-berry">Zesty Lemon Raspberry (+₹320.00)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cakeFrosting">Select Frosting *</label>
+                <select id="cakeFrosting" required class="glass-input">
+                  <option value="buttercream" selected>Vanilla Buttercream</option>
+                  <option value="cream-cheese">Cream Cheese Frosting (+₹240.00)</option>
+                  <option value="chocolate-ganache">Chocolate Ganache (+₹320.00)</option>
+                  <option value="whipped-cream">Light Whipped Cream</option>
+                  <option value="fondant">Royal Fondant Wrap (+₹640.00)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cakeSizeTiers">Size & Number of Tiers *</label>
+                <select id="cakeSizeTiers" required class="glass-input">
+                  <option value="0.5kg-1t" selected>0.5 kg (1 Tier - Serves 4-6) - ₹2400.00</option>
+                  <option value="1.0kg-1t">1.0 kg (1 Tier - Serves 8-12) - ₹3600.00</option>
+                  <option value="2.0kg-2t">2.0 kg (2 Tiers - Serves 15-20) - ₹6000.00</option>
+                  <option value="3.0kg-2t">3.0 kg (2 Tiers - Serves 25-30) - ₹8800.00</option>
+                  <option value="5.0kg-3t">5.0 kg (3 Tiers - Serves 50+) - ₹14400.00</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cakeShape">Cake Shape *</label>
+                <select id="cakeShape" required class="glass-input">
+                  <option value="round" selected>Round Classic</option>
+                  <option value="square">Square Modern</option>
+                  <option value="heart">Heart Romantic</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Color Palette Circle Swatches Selection -->
+            <div class="form-group">
+              <label>Frosting Color Theme *</label>
+              <div class="color-swatches-row" id="colorSwatchesRow">
+                <div class="color-swatch active" data-color="#FAF5F0" data-color-name="Creamy White" style="background-color: #FAF5F0;"></div>
+                <div class="color-swatch" data-color="#F4C2C2" data-color-name="Pastel Pink" style="background-color: #F4C2C2;"></div>
+                <div class="color-swatch" data-color="#ADD8E6" data-color-name="Soft Blue" style="background-color: #ADD8E6;"></div>
+                <div class="color-swatch" data-color="#E6E6FA" data-color-name="Lavender" style="background-color: #E6E6FA;"></div>
+                <div class="color-swatch" data-color="#5C4033" data-color-name="Chocolate Brown" style="background-color: #5C4033;"></div>
+                <div class="color-swatch" data-color="#B76E79" data-color-name="Rose Gold" style="background-color: #B76E79;"></div>
+              </div>
+              <input type="hidden" id="selectedCakeColor" value="#FAF5F0">
+              <span class="selected-color-label">Selected Color: <strong id="selectedColorName">Creamy White</strong></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cakeTheme">Decoration Theme *</label>
+                <select id="cakeTheme" required class="glass-input">
+                  <option value="minimalist" selected>Minimalist Border Piping (Free)</option>
+                  <option value="floral">Floral Garden (+₹960.00)</option>
+                  <option value="kids">Birthday Stars & Sprinkles (+₹640.00)</option>
+                  <option value="gold-leaf">Elegant Gold Leaf Cascade (+₹1600.00)</option>
+                  <option value="galactic">Galactic Space Sparkles (+₹1200.00)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cakeDeliveryDate">Requested Delivery Date *</label>
+                <input type="date" id="cakeDeliveryDate" required class="glass-input">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cakeDeliveryTime">Preferred Time Slot *</label>
+                <select id="cakeDeliveryTime" required class="glass-input">
+                  <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                  <option value="afternoon">Afternoon (12:00 PM - 4:00 PM)</option>
+                  <option value="evening" selected>Evening (4:00 PM - 8:00 PM)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cakeImage">Upload Reference Image (Optional)</label>
+                <div class="file-upload-wrapper glass-input">
+                  <input type="file" id="cakeImage" accept="image/*">
+                  <span class="file-name" id="fileNameLabel">Choose File / Sketch...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cakeMessage">Custom Message on Cake (Max 40 chars)</label>
+              <input type="text" id="cakeMessage" placeholder="e.g. Happy 25th Birthday Sarah!" maxlength="40" class="glass-input">
+            </div>
+
+            <div class="form-group">
+              <label for="cakeDetails">Special Instructions & Design Details</label>
+              <textarea id="cakeDetails" rows="2" placeholder="Describe specific details, wording color, gluten-free requests, etc..." class="glass-input"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Submit Custom Order Request</button>
+          </form>
+          
+          <!-- Success Notification -->
+          <div class="custom-order-success hidden" id="customOrderSuccess">
+            <div class="success-icon">✅</div>
+            <h3>Request Submitted!</h3>
+            <p>Your custom cake configuration has been recorded. Our chef will review the specifications and text/email you details and a quote shortly.</p>
+            <button type="button" class="btn btn-secondary" id="resetCustomFormBtn">Design Another Cake</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section with Stats Counters -->
+  <section class="about-section" id="about-section">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-images animate-on-scroll">
+          <div class="image-box primary-image">
+            <img src="hero_bakery_bg.png" alt="Premium Bakers Kitchen">
+          </div>
+          <div class="image-box secondary-image glass">
+            <h3>Freshly Baked Every Morning at 4 AM</h3>
+          </div>
+        </div>
+
+        <div class="about-info animate-on-scroll">
+          <span class="sub-title">Our Story</span>
+          <h2 class="section-title">Baked with Love & Heritage</h2>
+          <p>Started in 2012 as a cozy family kitchen, Premium Bakers has grown into a beloved neighborhood landmark, maintaining the core values of home-style baking, pure ingredients, and handcrafted care.</p>
+          <p>We source our butter from organic local farms, cocoa from premium fair-trade cooperatives in Belgium, and fresh organic berries daily. No artificial preservatives, no shortcuts. Just pure indulgence in every bite.</p>
+          
+          <!-- Stats Counters -->
+          <div class="stats-counters" id="statsCounters">
+            <div class="stat-box">
+              <span class="stat-number" data-target="15000">0</span>
+              <span class="stat-label">Happy Customers</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" data-target="45000">0</span>
+              <span class="stat-label">Cakes Delivered</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number" data-target="14">0</span>
+              <span class="stat-label">Years of Experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baker Team Section -->
+      <div class="team-showcase animate-on-scroll">
+        <div class="section-header">
+          <span class="sub-title">Master Craftsmen</span>
+          <h2 class="section-title">Meet Our Head Bakers</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-member glass">
+            <div class="member-avatar">👩‍🍳</div>
+            <h3>Chef Isabella Brooks</h3>
+            <p class="role">Founder & Master Pastry Chef</p>
+            <p class="bio">Trained in Paris, Isabella oversees our sweet catalog and shapes every custom wedding creation.</p>
+          </div>
+          <div class="team-member glass">
+            <div class="member-avatar">👨‍🍳</div>
+            <h3>Chef Marcus Brown</h3>
+            <p class="role">Head Sourdough & Bread Artisan</p>
+            <p class="bio">With 20 years of crafting yeast breads, Marcus ensures our sourdough and rustic breads are crispy and warm.</p>
+          </div>
+          <div class="team-member glass">
+            <div class="member-avatar">👩‍🎨</div>
+            <h3>Clara Chen</h3>
+            <p class="role">Cake Decorator & Artist</p>
+            <p class="bio">A fine-arts graduate turned sugar artisan, Clara transforms frosting and fondant into custom works of art.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews / Testimonials -->
+  <section class="reviews-section">
+    <div class="reviews-overlay"></div>
+    <div class="section-container">
+      <div class="section-header">
+        <span class="sub-title">Guest Stories</span>
+        <h2 class="section-title">What Sweet Lovers Say</h2>
+        <div class="divider">🧁</div>
+      </div>
+
+      <!-- Testimonial Slider -->
+      <div class="reviews-slider-wrapper">
+        <div class="reviews-slider" id="reviewsSlider">
+          <!-- Dynamically populated in app.js -->
+        </div>
+        <div class="slider-dots" id="reviewsSliderDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pinterest-style Masonry Gallery -->
+  <section class="gallery-section" id="gallery-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="sub-title">Visual Indulgence</span>
+        <h2 class="section-title">The Premium Bakers Gallery</h2>
+        <div class="divider">🧁</div>
+      </div>
+
+      <!-- Gallery Filters -->
+      <div class="gallery-filters" id="galleryFilters">
+        <button class="gallery-filter-btn active" data-filter="all">All Photos</button>
+        <button class="gallery-filter-btn" data-filter="cakes">Cakes</button>
+        <button class="gallery-filter-btn" data-filter="pastries">Pastries</button>
+        <button class="gallery-filter-btn" data-filter="interior">Bakery Life</button>
+        <button class="gallery-filter-btn" data-filter="process">Baking Process</button>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Will be created dynamically with zoom lightboxes -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="lightbox-modal hidden" id="lightboxModal">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous Image">&#10094;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Zoomed View" id="lightboxImg">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next Image">&#10095;</button>
+  </div>
+
+  <!-- Special Offers Banner / Carousel -->
+  <section class="offers-section" id="offers-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="sub-title">Sweet Savings</span>
+        <h2 class="section-title">Exclusive Offers & Combos</h2>
+        <div class="divider">🧁</div>
+      </div>
+
+      <div class="offers-grid">
+        <!-- Promo 1 -->
+        <div class="offer-card glass animate-on-scroll">
+          <div class="offer-badge">🎉 FESTIVAL DEAL</div>
+          <h3>Weekend Bakers Combo</h3>
+          <p class="offer-desc">Buy any Signature Red Velvet Cake and get a box of 4 gourmet strawberry cupcakes absolutely FREE!</p>
+          <div class="offer-footer">
+            <span class="promo-code">Use Code: <strong>BAKERWEEKEND</strong></span>
+            <button class="btn btn-secondary btn-sm copy-promo-btn" data-code="BAKERWEEKEND">Copy Code</button>
+          </div>
+        </div>
+
+        <!-- Promo 2 -->
+        <div class="offer-card glass special animate-on-scroll">
+          <div class="offer-badge hot">🔥 BIRTHDAY perk</div>
+          <h3>Celebrate Your Day!</h3>
+          <p class="offer-desc">Join our newsletter club and get a flat 15% discount on custom birthday cakes + free doorstep shipping.</p>
+          <div class="offer-footer">
+            <span class="promo-code">Applied on newsletter signup</span>
+            <a href="#footer-subscribe" class="btn btn-primary btn-sm">Subscribe Now</a>
+          </div>
+        </div>
+
+        <!-- Promo 3 -->
+        <div class="offer-card glass animate-on-scroll">
+          <div class="offer-badge">🎁 COMBO SPECIAL</div>
+          <h3>Breads & Cookies Pack</h3>
+          <p class="offer-desc">Combine 1 Sourdough Garlic Bread loaf and 6 Dark Chocolate Chip cookies for a perfect high-tea deal.</p>
+          <div class="offer-footer">
+            <span class="price-deal"><del>₹1,920</del> <strong>₹1,440</strong></span>
+            <button class="btn btn-secondary btn-sm add-combo-btn" data-combo-id="combo-breads-cookies">Add Combo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section with Custom Styled Vector Map & Timings -->
+  <section class="contact-section" id="contact-section">
+    <div class="section-container">
+      <div class="contact-grid">
+        <div class="contact-info animate-on-scroll">
+          <span class="sub-title">Visit Us</span>
+          <h2 class="section-title">Premium Bakers Store</h2>
+          <div class="divider-left"></div>
+          
+          <div class="contact-details">
+            <div class="contact-detail-item">
+              <span class="icon">📍</span>
+              <div>
+                <h4>Our Location</h4>
+                <p>124 Sweet Blossom Lane, Rosewood District, NY 10014</p>
+              </div>
+            </div>
+            
+            <div class="contact-detail-item">
+              <span class="icon">📞</span>
+              <div>
+                <h4>Call & Order</h4>
+                <p>+1 (555) 234-7673 (BAKE)</p>
+              </div>
+            </div>
+            
+            <div class="contact-detail-item">
+              <span class="icon">💬</span>
+              <div>
+                <h4>WhatsApp Ordering</h4>
+                <p><a href="https://wa.me/15552347673" target="_blank" class="whatsapp-link">Chat on WhatsApp (Direct Chef contact)</a></p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <span class="icon">✉️</span>
+              <div>
+                <h4>Email Queries</h4>
+                <p>hello@Premium Bakersbakery.com</p>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <span class="icon">🕒</span>
+              <div>
+                <h4>Store Timings</h4>
+                <p>Monday - Friday: 7:00 AM - 8:00 PM</p>
+                <p>Saturday - Sunday: 8:00 AM - 9:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map-form animate-on-scroll">
+          <!-- Mock Stylized Interactive Google Map (Glassmorphism layout) -->
+          <div class="mock-map glass">
+            <div class="map-illustration">
+              <div class="map-grid-lines"></div>
+              <div class="map-road-1"></div>
+              <div class="map-road-2"></div>
+              <div class="map-river"></div>
+              <div class="map-location-pin">
+                <div class="pulse-ring"></div>
+                <span class="pin-baker">📍</span>
+              </div>
+              <div class="map-label">Premium Bakers</div>
+            </div>
+            <div class="map-bar">
+              <p>📍 124 Sweet Blossom Lane, NY</p>
+              <a href="https://maps.google.com" target="_blank" class="btn btn-secondary btn-sm">Get Directions</a>
+            </div>
+          </div>
+          
+          <!-- Fast Contact Form -->
+          <form id="contactForm" class="contact-quick-form glass">
+            <h3>Send a Quick Message</h3>
+            <div class="form-group">
+              <input type="text" placeholder="Your Name" required class="glass-input">
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Your Email Address" required class="glass-input">
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Your Message or Catering inquiry..." rows="3" required class="glass-input"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          </form>
+          <div class="contact-form-success hidden" id="contactSuccess">
+            <p>Thank you for getting in touch! We will get back to you shortly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-out Cart Drawer Overlay -->
+  <div class="cart-drawer-overlay hidden" id="cartDrawerOverlay">
+    <div class="cart-drawer glass">
+      <div class="cart-header">
+        <h3>Your Shopping Basket 🛒</h3>
+        <button class="close-cart-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+      </div>
+
+      <!-- Cart Items Container -->
+      <div class="cart-items-wrapper" id="cartItemsWrapper">
+        <!-- Filled programmatically in app.js -->
+        <div class="empty-cart-message">
+          <span class="empty-cart-icon">🛒</span>
+          <p>Your basket is currently empty.</p>
+          <a href="#menu-section" class="btn btn-primary btn-sm" id="emptyCartExploreBtn">Explore Bakery Catalog</a>
+        </div>
+      </div>
+
+      <!-- Cart Footer / Totals -->
+      <div class="cart-footer glass hidden" id="cartFooter">
+        <div class="promo-apply-box">
+          <input type="text" placeholder="Promo Code (e.g. BAKERWEEKEND)" id="cartPromoInput">
+          <button class="btn btn-secondary" id="applyPromoBtn">Apply</button>
+        </div>
+        <div class="promo-message" id="promoMsg"></div>
+
+        <div class="cart-summary-totals">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">₹0.00</span>
+          </div>
+          <div class="summary-line discount hidden" id="discountLine">
+            <span>Discount (Baker Promo)</span>
+            <span id="cartDiscount">-₹0.00</span>
+          </div>
+          <div class="summary-line highlight">
+            <span>Total Payable</span>
+            <span id="cartTotal">₹0.00</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="proceedToCheckoutBtn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-step Checkout & Simulation Overlay -->
+  <div class="checkout-modal-overlay hidden" id="checkoutModalOverlay">
+    <div class="checkout-modal glass">
+      <button class="checkout-close" id="closeCheckoutBtn" aria-label="Close checkout">&times;</button>
+      
+      <!-- Checkout Navigation Header / Steps indicator -->
+      <div class="checkout-steps">
+        <div class="step-indicator active" id="step1Indicator">
+          <span class="step-num">1</span>
+          <span class="step-text">Delivery</span>
+        </div>
+        <div class="step-indicator" id="step2Indicator">
+          <span class="step-num">2</span>
+          <span class="step-text">Payment</span>
+        </div>
+        <div class="step-indicator" id="step3Indicator">
+          <span class="step-num">3</span>
+          <span class="step-text">Receipt</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Customer Details & Shipping -->
+      <div class="checkout-step-content" id="checkoutStep1">
+        <h2>Delivery Information</h2>
+        <form id="deliveryForm" class="checkout-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custName">Full Name *</label>
+              <input type="text" id="custName" required class="glass-input" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="custPhone">Phone Number *</label>
+              <input type="tel" id="custPhone" required class="glass-input" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="custEmail">Email Address *</label>
+            <input type="email" id="custEmail" required class="glass-input" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label for="custAddress">Delivery Street Address *</label>
+            <input type="text" id="custAddress" required class="glass-input" placeholder="123 Sweet Lane, Apt 4B">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custCity">City *</label>
+              <input type="text" id="custCity" required class="glass-input" placeholder="New York">
+            </div>
+            <div class="form-group">
+              <label for="custZip">Zip Code *</label>
+              <input type="text" id="custZip" required class="glass-input" placeholder="10014">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Proceed to Payment</button>
+        </form>
+      </div>
+
+      <!-- Step 2: Payment Simulation -->
+      <div class="checkout-step-content hidden" id="checkoutStep2">
+        <h2>Secure Payment</h2>
+        <p class="payment-amount-info">Amount to Pay: <strong id="paymentAmountDisplay">₹0.00</strong></p>
+        
+        <form id="paymentForm" class="checkout-form">
+          <div class="payment-methods-tabs">
+            <div class="pay-method active">
+              <span class="icon">💳</span> Credit/Debit Card
+            </div>
+          </div>
+
+          <div class="card-inputs-container">
+            <div class="form-group">
+              <label for="cardNum">Card Number</label>
+              <input type="text" id="cardNum" required class="glass-input" placeholder="4111 2222 3333 4444" maxlength="19">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cardExpiry">Expiration Date</label>
+                <input type="text" id="cardExpiry" required class="glass-input" placeholder="MM/YY" maxlength="5">
+              </div>
+              <div class="form-group">
+                <label for="cardCvv">CVV Code</label>
+                <input type="password" id="cardCvv" required class="glass-input" placeholder="���" maxlength="3">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cardName">Cardholder Name</label>
+              <input type="text" id="cardName" required class="glass-input" placeholder="John Doe">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="paySubmitBtn">
+            <span class="btn-text">Authorize & Pay Securely</span>
+            <span class="btn-spinner hidden"></span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 3: Order Confirmation & Tracker -->
+      <div class="checkout-step-content hidden" id="checkoutStep3">
+        <div class="order-confirmation-receipt">
+          <div class="success-ring">
+            <span class="checkmark">✓</span>
+          </div>
+          <h2>Order Placed Successfully!</h2>
+          <p class="order-id-display">Order ID: <span id="confirmedOrderId">#RR-2026-9812</span></p>
+          <p>Thank you for choosing Premium Bakers. A confirmation email and text receipt have been sent to you.</p>
+          
+          <div class="receipt-summary glass">
+            <h4>Delivery Address</h4>
+            <p id="receiptAddress">123 Sweet Lane, New York, NY</p>
+            <h4 class="receipt-margin">Items Purchased</h4>
+            <div class="receipt-items-list" id="receiptItemsList">
+              <!-- Filled automatically -->
+            </div>
+            <div class="receipt-total-line">
+              <span>Paid Amount:</span>
+              <span id="receiptTotal">₹0.00</span>
+            </div>
+          </div>
+
+          <!-- Interactive Live Order Tracker -->
+          <div class="order-tracker-box">
+            <h3>Live Order Status</h3>
+            <div class="tracker-steps">
+              <div class="tracker-step completed" id="trackStep1">
+                <span class="icon">📋</span>
+                <span class="label">Placed</span>
+              </div>
+              <div class="tracker-step" id="trackStep2">
+                <span class="icon">👩‍🍳</span>
+                <span class="label">Baking</span>
+              </div>
+              <div class="tracker-step" id="trackStep3">
+                <span class="icon">🚚</span>
+                <span class="label">On the Way</span>
+              </div>
+              <div class="tracker-step" id="trackStep4">
+                <span class="icon">🎁</span>
+                <span class="label">Delivered</span>
+              </div>
+            </div>
+            <div class="tracker-progress-bar"><div class="tracker-progress" id="trackerProgressLine"></div></div>
+          </div>
+
+          <button class="btn btn-secondary btn-block" id="finishCheckoutBtn">Close & Continue Browsing</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer-subscribe">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Logo & Bio -->
+        <div class="footer-brand">
+          <a href="#" class="logo-area">
+            <span class="baker-logo">🧁</span>
+            <span class="logo-text">Premium Bakers <span class="highlight">Bakery</span></span>
+          </a>
+          <p class="brand-tagline">"Freshly Baked Happiness Every Day"</p>
+          <p class="brand-summary">Crafting mouthwatering memories and luxurious custom sweets since 2012. Family owned and community focused.</p>
+          <div class="social-icons">
+            <a href="https://facebook.com" target="_blank" aria-label="Facebook">📘</a>
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram">📸</a>
+            <a href="https://twitter.com" target="_blank" aria-label="Twitter">🐦</a>
+            <a href="https://pinterest.com" target="_blank" aria-label="Pinterest">📌</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#best-sellers">Best Sellers</a></li>
+            <li><a href="#menu-section">Bakery Menu</a></li>
+            <li><a href="#custom-cake">Custom Cakes</a></li>
+            <li><a href="#about-section">Our Story</a></li>
+            <li><a href="#offers-section">Exclusive Deals</a></li>
+          </ul>
+        </div>
+
+        <!-- Help Links -->
+        <div class="footer-links">
+          <h4>Support & Info</h4>
+          <ul>
+            <li><a href="#contact-section">Find Our Store</a></li>
+            <li><a href="#contact-section">Store Hours</a></li>
+            <li><a href="#contact-section">WhatsApp Chef</a></li>
+            <li><a href="#">Dietary & Allergens</a></li>
+            <li><a href="#">Delivery Policies</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Sign-up -->
+        <div class="footer-newsletter">
+          <h4>Join The Bakers Club</h4>
+          <p>Get 15% off your first cake order and receive notifications of exclusive seasonal menus and weekend flash sales.</p>
+          
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" placeholder="Your email address" required class="glass-input">
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <div class="newsletter-success hidden" id="newsletterSuccess">
+            <p>Welcome! We've sent a 15% promo code to your inbox. ✨</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Premium Bakers. All Rights Reserved. Freshly baked in New York, NY.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Details Modal Overlay -->
+  <div class="product-details-modal-overlay hidden" id="productDetailsModalOverlay">
+    <div class="product-details-modal glass">
+      <button class="modal-close-btn" id="closeProductDetailsBtn" aria-label="Close details">&times;</button>
+      <div class="product-details-grid">
+        <div class="product-details-image-container">
+          <div class="detail-zoom-lens"></div>
+          <img src="" alt="" id="detailProductImage">
+        </div>
+        <div class="product-details-info-container">
+          <div class="detail-header">
+            <span class="detail-category-badge" id="detailProductCategory">Category</span>
+            <h2 id="detailProductName">Product Name</h2>
+            <div class="detail-rating-wrapper">
+              <span class="detail-stars" id="detailProductStars">⭐⭐⭐⭐⭐</span>
+              <span class="detail-rating-value" id="detailProductRating">4.9</span>
+              <span class="detail-review-count" id="detailProductReviewCount">(3 Reviews)</span>
+            </div>
+          </div>
+          
+          <p class="detail-description" id="detailProductDescription">Product description goes here.</p>
+          
+          <div class="detail-specs">
+            <div class="spec-item">
+              <strong>Ingredients:</strong> <span id="detailProductIngredients">Ingredients...</span>
+            </div>
+            <div class="spec-item">
+              <strong>Allergen Info:</strong> <span id="detailProductAllergens">Allergens...</span>
+            </div>
+          </div>
+          
+          <div class="detail-price-buy">
+            <div class="detail-price" id="detailProductPrice">₹0.00</div>
+            <div class="detail-qty-wrapper">
+              <button class="qty-btn minus" id="detailQtyMinus">-</button>
+              <input type="number" id="detailQtyInput" value="1" min="1">
+              <button class="qty-btn plus" id="detailQtyPlus">+</button>
+            </div>
+            <button class="btn btn-primary" id="detailAddToCartBtn">Add to Basket 🛒</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Reviews and Submissions -->
+      <div class="product-reviews-section">
+        <h3>Customer Reviews</h3>
+        <div class="reviews-split-grid">
+          <div class="reviews-list-container" id="detailReviewsList">
+            <!-- Dynamically populated reviews -->
+          </div>
+          <div class="add-review-form-container glass">
+            <h4>Write a Review</h4>
+            <form id="submitReviewForm">
+              <div class="form-group">
+                <label for="reviewName">Your Name</label>
+                <input type="text" id="reviewName" required class="glass-input" placeholder="e.g. John Doe">
+              </div>
+              <div class="form-group">
+                <label>Rating</label>
+                <div class="stars-select" id="reviewStarsSelect">
+                  <span data-value="1" class="star-rating-span">★</span>
+                  <span data-value="2" class="star-rating-span">★</span>
+                  <span data-value="3" class="star-rating-span">★</span>
+                  <span data-value="4" class="star-rating-span">★</span>
+                  <span data-value="5" class="star-rating-span active">★</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="reviewComment">Your Feedback</label>
+                <textarea id="reviewComment" rows="3" required class="glass-input" placeholder="What did you think of this treat?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-secondary btn-block">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Portal Login Modal Overlay -->
+  <div class="admin-login-modal-overlay hidden" id="adminLoginModalOverlay">
+    <div class="admin-login-card glass">
+      <button class="checkout-close" id="closeAdminLoginBtn" aria-label="Close">&times;</button>
+      <h2>Admin Portal Login</h2>
+      <p>Authorized personnel only. Please enter your credentials below.</p>
+      <div class="admin-credentials-hint">
+        🔑 <strong>Demo Login:</strong> Username: <code>admin</code> | Password: <code>bakeradmin</code>
+      </div>
+      <form id="adminLoginForm" class="checkout-form">
+        <div class="form-group">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" required class="glass-input" placeholder="Enter username..." value="admin">
+        </div>
+        <div class="form-group">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" required class="glass-input" placeholder="Enter password..." value="bakeradmin">
+        </div>
+        <div class="admin-login-error hidden" id="adminLoginError">Invalid credentials. Try again!</div>
+        <button type="submit" class="btn btn-primary btn-block">Login to Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Workspace Panel Overlay -->
+  <div class="admin-dashboard-overlay hidden" id="adminDashboardOverlay">
+    <div class="admin-dashboard-container glass">
+      
+      <!-- Dashboard Sidebar Navigation -->
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <span class="logo-icon">🧁</span>
+          <div>
+            <h3>Premium Bakers Admin</h3>
+            <span class="admin-badge">Control Panel</span>
+          </div>
+        </div>
+        
+        <nav class="admin-sidebar-nav">
+          <button class="admin-nav-item active" data-tab="overview">
+            <span class="icon">📊</span> Overview & Analytics
+          </button>
+          <button class="admin-nav-item" data-tab="orders">
+            <span class="icon">📦</span> Order Management
+          </button>
+          <button class="admin-nav-item" data-tab="products">
+            <span class="icon">🍰</span> Product Catalog
+          </button>
+          <button class="admin-nav-item" data-tab="custom">
+            <span class="icon">🎨</span> Custom Requests
+          </button>
+          <button class="admin-nav-item" data-tab="customers">
+            <span class="icon">👥</span> Customer Profiles
+          </button>
+          <button class="admin-nav-item" data-tab="deliveries">
+            <span class="icon">🚚</span> Deliveries & Logistics
+          </button>
+        </nav>
+        
+        <button class="btn btn-secondary btn-block exit-admin-btn" id="exitAdminBtn">
+          🚪 Exit Admin Portal
+        </button>
+      </aside>
+      
+      <!-- Dashboard Main Workspace -->
+      <main class="admin-main-workspace">
+        
+        <!-- Tab Content: Overview & Analytics -->
+        <section class="admin-tab-content active" id="adminContentOverview">
+          <div class="workspace-header">
+            <h2>Overview & Real-Time Analytics</h2>
+            <p>Track business health, sales volumes, and active delivery pipelines.</p>
+          </div>
+          
+          <!-- Key Metrics Cards -->
+          <div class="admin-metrics-grid">
+            <div class="metric-card glass">
+              <span class="metric-icon">💰</span>
+              <div>
+                <h4>Total Revenue</h4>
+                <p class="metric-value" id="metricTotalRevenue">₹0.00</p>
+                <span class="metric-trend up">📈 14% vs last week</span>
+              </div>
+            </div>
+            <div class="metric-card glass">
+              <span class="metric-icon">📦</span>
+              <div>
+                <h4>Active Orders</h4>
+                <p class="metric-value" id="metricActiveOrders">0</p>
+                <span class="metric-trend">Pipeline volume</span>
+              </div>
+            </div>
+            <div class="metric-card glass">
+              <span class="metric-icon">🎨</span>
+              <div>
+                <h4>Custom Requests</h4>
+                <p class="metric-value" id="metricCustomRequests">0</p>
+                <span class="metric-trend pending" id="metricPendingCustom">0 Pending</span>
+              </div>
+            </div>
+            <div class="metric-card glass">
+              <span class="metric-icon">⭐</span>
+              <div>
+                <h4>Average Rating</h4>
+                <p class="metric-value" id="metricAverageRating">4.9</p>
+                <span class="metric-trend up">Out of 5.0</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Analytical Charts -->
+          <div class="admin-charts-grid">
+            <div class="chart-box glass">
+              <h3>Monthly Sales Trends (₹)</h3>
+              <div class="mock-chart-container" id="revenueTrendChart">
+                <!-- Inline SVG bar graph -->
+                <svg viewBox="0 0 500 200" class="svg-chart">
+                  <line x1="40" y1="170" x2="480" y2="170" stroke="rgba(0,0,0,0.1)" stroke-width="2" class="chart-axis-line" />
+                  <text x="15" y="175" font-size="10" fill="#777">₹0</text>
+                  <text x="15" y="95" font-size="10" fill="#777">₹400k</text>
+                  <text x="15" y="25" font-size="10" fill="#777">₹800k</text>
+                  
+                  <g class="chart-bars">
+                    <!-- January -->
+                    <rect x="60" y="110" width="30" height="60" rx="3" fill="var(--color-primary-light)" />
+                    <text x="75" y="185" text-anchor="middle" font-size="10" fill="#777">Jan</text>
+                    <!-- February -->
+                    <rect x="130" y="90" width="30" height="80" rx="3" fill="var(--color-primary-light)" />
+                    <text x="145" y="185" text-anchor="middle" font-size="10" fill="#777">Feb</text>
+                    <!-- March -->
+                    <rect x="200" y="60" width="30" height="110" rx="3" fill="var(--color-primary-light)" />
+                    <text x="215" y="185" text-anchor="middle" font-size="10" fill="#777">Mar</text>
+                    <!-- April -->
+                    <rect x="270" y="40" width="30" height="130" rx="3" fill="var(--color-primary-light)" />
+                    <text x="285" y="185" text-anchor="middle" font-size="10" fill="#777">Apr</text>
+                    <!-- May -->
+                    <rect x="340" y="30" width="30" height="140" rx="3" fill="var(--color-primary-light)" />
+                    <text x="355" y="185" text-anchor="middle" font-size="10" fill="#777">May</text>
+                    <!-- June (Current) -->
+                    <rect x="410" y="15" width="30" height="155" rx="3" fill="var(--color-primary)" class="pulse-bar" />
+                    <text x="425" y="185" text-anchor="middle" font-size="10" fill="#777">Jun</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            
+            <div class="chart-box glass">
+              <h3>Popular Category Distribution</h3>
+              <div class="mock-chart-container donut-chart-container">
+                <div class="pie-chart-circle"></div>
+                <div class="chart-legends-list">
+                  <div class="legend-item"><span class="color-dot" style="background-color: var(--color-primary);"></span> Birthday Cakes (45%)</div>
+                  <div class="legend-item"><span class="color-dot" style="background-color: #FFA726;"></span> Wedding Cakes (25%)</div>
+                  <div class="legend-item"><span class="color-dot" style="background-color: #4CAF50;"></span> Anniversary (15%)</div>
+                  <div class="legend-item"><span class="color-dot" style="background-color: #2196F3;"></span> Others (15%)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Tab Content: Order Management -->
+        <section class="admin-tab-content" id="adminContentOrders">
+          <div class="workspace-header-actions">
+            <div>
+              <h2>Order Management Pipeline</h2>
+              <p>Review customer purchases, update production stages, and assign drivers.</p>
+            </div>
+          </div>
+          
+          <div class="table-scroll-container glass">
+            <table class="admin-table" id="adminOrdersTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date Scheduled</th>
+                  <th>Items Details</th>
+                  <th>Paid Amount</th>
+                  <th>Production Status</th>
+                  <th>Logistics Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated programmatically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        
+        <!-- Tab Content: Product Catalog (CRUD) -->
+        <section class="admin-tab-content" id="adminContentProducts">
+          <div class="workspace-header-actions">
+            <div>
+              <h2>Product Catalog Manager</h2>
+              <p>Add new delicacies, modify catalog pricing, and upload assets.</p>
+            </div>
+            <button class="btn btn-primary" id="openAddProductModalBtn">➕ Add New Product</button>
+          </div>
+          
+          <!-- Add/Edit Product Form Container Overlay (Discreet sliding drawer) -->
+          <div class="product-crud-form-box glass hidden" id="productCrudFormBox">
+            <h3 id="crudFormTitle">Add New Catalog Product</h3>
+            <form id="productCrudForm" class="custom-form">
+              <input type="hidden" id="crudProductId">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="crudProductName">Product Name *</label>
+                  <input type="text" id="crudProductName" required class="glass-input" placeholder="e.g. Lavender Lemon Tart">
+                </div>
+                <div class="form-group">
+                  <label for="crudProductCategory">Category *</label>
+                  <select id="crudProductCategory" required class="glass-input">
+                    <option value="birthday-cakes">Birthday Cakes</option>
+                    <option value="wedding-cakes">Wedding Cakes</option>
+                    <option value="anniversary-cakes">Anniversary Cakes</option>
+                    <option value="customized-cakes">Customized Cakes</option>
+                    <option value="cupcakes">Cupcakes</option>
+                    <option value="pastries">Pastries</option>
+                    <option value="desserts">Desserts</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="crudProductPrice">Price (₹) *</label>
+                  <input type="number" id="crudProductPrice" required step="0.01" min="0" class="glass-input" placeholder="e.g. 5.99">
+                </div>
+                <div class="form-group">
+                  <label for="crudProductImage">Image URL / Unsplash *</label>
+                  <input type="text" id="crudProductImage" required class="glass-input" placeholder="Unsplash URL or file path...">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="crudProductIngredients">Ingredients</label>
+                  <input type="text" id="crudProductIngredients" class="glass-input" placeholder="Wheat, sugar, eggs, organic honey...">
+                </div>
+                <div class="form-group">
+                  <label for="crudProductAllergens">Allergens</label>
+                  <input type="text" id="crudProductAllergens" class="glass-input" placeholder="Gluten, Dairy, Nuts...">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="crudProductDesc">Short Description *</label>
+                <textarea id="crudProductDesc" required rows="2" class="glass-input" placeholder="Explain the taste profile and presentation..."></textarea>
+              </div>
+
+              <div class="crud-form-buttons">
+                <button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+                <button type="button" class="btn btn-secondary" id="cancelProductBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="table-scroll-container glass">
+            <table class="admin-table" id="adminProductsTable">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Rating</th>
+                  <th>Ingredients</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated programmatically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        
+        <!-- Tab Content: Custom Request approvals -->
+        <section class="admin-tab-content" id="adminContentCustom">
+          <div class="workspace-header">
+            <h2>Custom Cake Configurator Requests</h2>
+            <p>Review customer visual designs, select shapes/tiers, and send customized price quotations.</p>
+          </div>
+          
+          <div class="table-scroll-container glass">
+            <table class="admin-table" id="adminCustomRequestsTable">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Details Configured</th>
+                  <th>Custom Message</th>
+                  <th>Target Date/Time</th>
+                  <th>Estimated Cost</th>
+                  <th>Status</th>
+                  <th>Actions & Quotes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated programmatically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        
+        <!-- Tab Content: Customer Management -->
+        <section class="admin-tab-content" id="adminContentCustomers">
+          <div class="workspace-header">
+            <h2>Customer Profiles & Loyalty Rewards</h2>
+            <p>Review buyer purchasing metrics, totals spent, and assign VIP tier awards.</p>
+          </div>
+          
+          <div class="table-scroll-container glass">
+            <table class="admin-table" id="adminCustomersTable">
+              <thead>
+                <tr>
+                  <th>Profile Name</th>
+                  <th>Phone Number</th>
+                  <th>Email</th>
+                  <th>Total Spent</th>
+                  <th>Orders Count</th>
+                  <th>Loyalty Status</th>
+                  <th>Rewards Perks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated programmatically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        
+        <!-- Tab Content: Deliveries & Logistics -->
+        <section class="admin-tab-content" id="adminContentDeliveries">
+          <div class="workspace-header">
+            <h2>Delivery scheduling & Driver Logistics</h2>
+            <p>Schedule dispatch lists, assign delivery drivers, and track shipping stages.</p>
+          </div>
+          
+          <div class="table-scroll-container glass">
+            <table class="admin-table" id="adminDeliveriesTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Recipient Name</th>
+                  <th>Delivery Address</th>
+                  <th>Slot Scheduled</th>
+                  <th>Driver Assigned</th>
+                  <th>Delivery Stage</th>
+                  <th>Update Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated programmatically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Digital Invoice Viewer Modal Overlay -->
+  <div class="invoice-modal-overlay hidden" id="invoiceModalOverlay">
+    <div class="invoice-box glass">
+      <button class="checkout-close" id="closeInvoiceBtn" aria-label="Close invoice">&times;</button>
+      
+      <div id="invoicePrintableArea">
+        <div class="invoice-header">
+          <div class="invoice-vendor-details">
+            <h3>🧁 Premium Bakers</h3>
+            <p>124 Sweet Blossom Lane, NY 10014</p>
+            <p>hello@Premium Bakersbakery.com | +1 (555) 234-7673</p>
+          </div>
+          <div class="invoice-meta-info">
+            <h2>INVOICE</h2>
+            <p><strong>Order ID:</strong> <span id="invoiceOrderId">#RR-2026-0000</span></p>
+            <p><strong>Date:</strong> <span id="invoiceDate">June 14, 2026</span></p>
+          </div>
+        </div>
+        
+        <hr class="invoice-divider" />
+        
+        <div class="invoice-bill-to">
+          <h4>Billed To:</h4>
+          <p class="bill-name" id="invoiceBillName">John Doe</p>
+          <p id="invoiceBillAddress">123 Sweet Lane, New York, NY</p>
+          <p id="invoiceBillPhone">+1 (555) 000-0000</p>
+        </div>
+        
+        <table class="invoice-items-table">
+          <thead>
+            <tr>
+              <th>Item Delicacy</th>
+              <th class="text-center">Quantity</th>
+              <th class="text-right">Unit Price</th>
+              <th class="text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceItemsContainer">
+            <!-- Populated -->
+          </tbody>
+        </table>
+        
+        <div class="invoice-summary-box">
+          <div class="invoice-summary-line">
+            <span>Subtotal</span>
+            <span id="invoiceSubtotal">₹0.00</span>
+          </div>
+          <div class="invoice-summary-line">
+            <span>Tax (10%)</span>
+            <span id="invoiceTax">₹0.00</span>
+          </div>
+          <div class="invoice-summary-line total">
+            <span>Total Payable:</span>
+            <span id="invoiceTotal">₹0.00</span>
+          </div>
+        </div>
+        
+        <div class="invoice-footer">
+          <p>Thank you for choosing Premium Bakers! We appreciate your business.</p>
+          <p class="tagline">"Baking love into every batch..."</p>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary btn-block" onclick="window.print()">🖨️ Print Digital Invoice</button>
+    </div>
+  </div>
+
+  <!-- Script logic -->
+  <script src="app.js"></script>
+</body>
+</html>
+
